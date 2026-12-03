@@ -1,6 +1,6 @@
 # API requests
 
-The endpoints are documented in the [Configuration API](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/ConfigurationAPI.html).
+The endpoints are documented in the [Configuration API](../APIs/ConfigurationAPI.raml).
 
 ## Control session
 
@@ -10,7 +10,7 @@ Concurrency control is left to specific device implementations, however devices 
 
 Clients MUST use the 'control' endpoint URL provided in the [IS-04 device](IS-04%20interactions.md) as the base URL for all subsequent requests.
 
-As described in the Configuration API, the [rolePaths](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/ConfigurationAPI.html#rolepaths_get) endpoint MUST return all the device model's role paths. Each `rolePath` MUST be created by appending [NcObject roles](https://specs.amwa.tv/ms-05-02/latest/docs/NcObject.html) starting with the `root block` and using `.` as the delimiter. Consequently the `.` character MUST NOT be used inside individual object roles.
+As described in the Configuration API, the [rolePaths](../APIs/ConfigurationAPI.raml) endpoint MUST return all the device model's role paths. Each `rolePath` MUST be created by appending [NcObject roles](https://specs.amwa.tv/ms-05-02/latest/docs/NcObject.html) starting with the `root block` and using `.` as the delimiter. Consequently the `.` character MUST NOT be used inside individual object roles.
 
 It is RECOMMENDED for device model objects roles to use `Unreserved Characters` as described in [RFC 3986 - 2.3. Unreserved Characters](https://www.ietf.org/rfc/rfc3986.txt). When `Reserved Characters` are used in an object role, they MUST be URL encoded when included in the `rolePaths` endpoint and subsequently in a URL.
 
@@ -36,10 +36,10 @@ The following subsections define common use cases for the applicable HTTP verbs 
 | GET     | [Get class descriptor](#getting-the-class-descriptor-of-an-object)                                      | baseUrl/rolePaths/{rolePath}/descriptor                                                | N/A                                                                                                                          | [NcMethodResultClassDescriptor](https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresultclassdescriptor)                                                       |
 | GET     | [Get datatype descriptor](#getting-the-datatype-descriptor-of-a-property)                               | baseUrl/rolePaths/{rolePath}/properties/{propertyId}/descriptor                        | N/A                                                                                                                          | [NcMethodResultDatatypeDescriptor](https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresultdatatypedescriptor)                                                 |
 | GET     | [Getting all the properties of a role path](#getting-all-the-properties-of-a-role-path)                 | baseUrl/rolePaths/{rolePath}/bulkProperties?recurse={value}&includeDescriptors={value} | N/A                                                                                                                          | [NcMethodResultBulkPropertiesHolder](https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncmethodresultbulkpropertiesholder)                   |
-| PUT     | [Modify a property](#changing-a-property)                                                               | baseUrl/rolePaths/{rolePath}/properties/{propertyId}/value                             | [property-value-put-request](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/property-value-put-request.json)     | [NcMethodResult](https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresult)                                                                                     |
-| PUT     | [Setting bulk properties for a role path](#setting-bulk-properties-for-a-role-path)                     | baseUrl/rolePaths/{rolePath}/bulkProperties                                            | [bulkProperties-put-request](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/bulkProperties-put-request.json)     | [NcMethodResultObjectPropertiesSetValidation](https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncmethodresultobjectpropertiessetvalidation) |
-| PATCH   | [Invoke a method](#invoking-a-method)                                                                   | baseUrl/rolePaths/{rolePath}/methods/{methodId}                                        | [method-patch-request](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/method-patch-request.json)                 | [NcMethodResult](https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresult)                                                                                     |
-| PATCH   | [Validating bulk properties for a role path](#validating-bulk-properties-for-a-role-path)               | baseUrl/rolePaths/{rolePath}/bulkProperties                                            | [bulkProperties-patch-request](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/bulkProperties-patch-request.json) | [NcMethodResultObjectPropertiesSetValidation](https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncmethodresultobjectpropertiessetvalidation) |
+| PUT     | [Modify a property](#changing-a-property)                                                               | baseUrl/rolePaths/{rolePath}/properties/{propertyId}/value                             | [property-value-put-request](../APIs/schemas/property-value-put-request.json)     | [NcMethodResult](https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresult)                                                                                     |
+| PUT     | [Setting bulk properties for a role path](#setting-bulk-properties-for-a-role-path)                     | baseUrl/rolePaths/{rolePath}/bulkProperties                                            | [bulkProperties-put-request](../APIs/schemas/bulkProperties-put-request.json)     | [NcMethodResultObjectPropertiesSetValidation](https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncmethodresultobjectpropertiessetvalidation) |
+| PATCH   | [Invoke a method](#invoking-a-method)                                                                   | baseUrl/rolePaths/{rolePath}/methods/{methodId}                                        | [method-patch-request](../APIs/schemas/method-patch-request.json)                 | [NcMethodResult](https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresult)                                                                                     |
+| PATCH   | [Validating bulk properties for a role path](#validating-bulk-properties-for-a-role-path)               | baseUrl/rolePaths/{rolePath}/bulkProperties                                            | [bulkProperties-patch-request](../APIs/schemas/bulkProperties-patch-request.json) | [NcMethodResultObjectPropertiesSetValidation](https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncmethodresultobjectpropertiessetvalidation) |
 
 ## GET
 
@@ -105,7 +105,7 @@ Clients MUST use the PUT verb when setting individual object properties.
 
 Clients MUST target a specific property of an object by locating the object using its role path and the property using its property identifier and building a URL as per the following format `baseUrl/rolePaths/{rolePath}/properties/{propertyId}/value`. Devices MUST return a response of type [NcMethodResult](https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresult). If the request encountered an error then devices MUST return a response of type [NcMethodResultError](https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresulterror) or a derived datatype and include an error message.
 
-Clients MUST include an object which contains the new value of the property in the body of the request as per the [property-value-put-request](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/property-value-put-request.json) schema.
+Clients MUST include an object which contains the new value of the property in the body of the request as per the [property-value-put-request](../APIs/schemas/property-value-put-request.json) schema.
 
 Note that this is equivalent to invoking the generic [Set method](https://specs.amwa.tv/ms-05-02/latest/docs/NcObject.html#generic-getter-and-setter) on the specific object for the required property.
 
@@ -119,7 +119,7 @@ Clients MUST use the PUT verb for setting a bulk properties data set.
 
 Clients MUST target a specific role path in the device model by locating the object using its role path and building a URL as per the following format `baseUrl/rolePaths/{rolePath}/bulkProperties`.
 
-Clients MUST include an object which contains an `arguments` object with `dataSet`, `recurse` and `restoreMode` sub elements in the body of the request as per the [bulkProperties-put-request](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/bulkProperties-put-request.json) schema.
+Clients MUST include an object which contains an `arguments` object with `dataSet`, `recurse` and `restoreMode` sub elements in the body of the request as per the [bulkProperties-put-request](../APIs/schemas/bulkProperties-put-request.json) schema.
 
 ```json
 {
@@ -153,7 +153,7 @@ Clients MUST use the PATCH verb when invoking object methods.
 
 Clients MUST target a specific method of an object by locating the object using its role path and the method using its method identifier and building a URL as per the following format `baseUrl/rolePaths/{rolePath}/methods/{methodId}`.
 
-Clients MUST include an object which contains an `arguments` object in the body of the request as per the [method-patch-request](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/method-patch-request.json) schema. For methods which do not have arguments defined clients MUST include an empty `arguments` object in the request body.
+Clients MUST include an object which contains an `arguments` object in the body of the request as per the [method-patch-request](../APIs/schemas/method-patch-request.json) schema. For methods which do not have arguments defined clients MUST include an empty `arguments` object in the request body.
 
 ```json
 {
@@ -177,7 +177,7 @@ Clients MUST use the PATCH verb for validating a bulk properties data set.
 
 Clients MUST target a specific role path in the device model by locating the object using its role path and building a URL as per the following format `baseUrl/rolePaths/{rolePath}/bulkProperties`.
 
-Clients MUST include an object which contains an `arguments` object with `dataSet`, `recurse` and `restoreMode` sub elements in the body of the request as per the [bulkProperties-patch-request](https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/bulkProperties-patch-request.json) schema.
+Clients MUST include an object which contains an `arguments` object with `dataSet`, `recurse` and `restoreMode` sub elements in the body of the request as per the [bulkProperties-patch-request](../APIs/schemas/bulkProperties-patch-request.json) schema.
 
 ```json
 {
