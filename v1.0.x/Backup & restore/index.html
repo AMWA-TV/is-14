@@ -2124,11 +2124,11 @@
 
 <h1 id="backup-restore">Backup &amp; restore</h1>
 <p>Supporting backup &amp; restore is a key feature of IS-14. To discuss the various possible combinations of backup and restore, this section utilizes terms explained in the <a href="#definitions">Definitions</a> section.</p>
-<p>The <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/ConfigurationAPI.html">Configuration API</a> defines a <code>bulkProperties</code> endpoint which allows:</p>
+<p>The <a href="../APIs/ConfigurationAPI.raml">Configuration API</a> defines a <code>bulkProperties</code> endpoint which allows:</p>
 <ul>
-<li><a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#getting-all-the-properties-of-a-role-path">Getting all the properties of a role path</a></li>
-<li><a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#setting-bulk-properties-for-a-role-path">Setting bulk properties for a role path</a></li>
-<li><a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#validating-bulk-properties-for-a-role-path">Validating bulk properties for a role path</a></li>
+<li><a href="../API%20requests/#getting-all-the-properties-of-a-role-path">Getting all the properties of a role path</a></li>
+<li><a href="../API%20requests/#setting-bulk-properties-for-a-role-path">Setting bulk properties for a role path</a></li>
+<li><a href="../API%20requests/#validating-bulk-properties-for-a-role-path">Validating bulk properties for a role path</a></li>
 </ul>
 <p>These mechanisms are used for enabling backup and restore functionality and this section of the specification aims to cover the expectations, behaviour and requirements for the following scenarios:</p>
 <ul>
@@ -2151,8 +2151,8 @@
 <li>Whether its a full device model backup or a partial backup</li>
 </ul>
 <p>A <code>device model</code> in the context of this specification refers to all the objects and their properties which are exposed in the configuration API.</p>
-<p>A <code>full backup</code> is a <code>backup data set</code> that includes all properties for all role paths of a device model. This is achieved by using the <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#getting-all-the-properties-of-a-role-path">/bulkProperties endpoint</a>.</p>
-<p>A <code>partial backup</code> is a <code>backup data set</code> that includes only a subset of role paths of a device model. This is achieved by using the <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#getting-all-the-properties-of-a-role-path">/bulkProperties endpoint</a>.</p>
+<p>A <code>full backup</code> is a <code>backup data set</code> that includes all properties for all role paths of a device model. This is achieved by using the <a href="../API%20requests/#getting-all-the-properties-of-a-role-path">/bulkProperties endpoint</a>.</p>
+<p>A <code>partial backup</code> is a <code>backup data set</code> that includes only a subset of role paths of a device model. This is achieved by using the <a href="../API%20requests/#getting-all-the-properties-of-a-role-path">/bulkProperties endpoint</a>.</p>
 <p>A <code>modified backup</code> is a <code>full backup</code> or <code>partial backup</code> where the backup data set has been modified by a client. Examples of modified backups include: updating values of existing backup data set properties, adding/removing device model role paths from the backup data set.</p>
 <h2 id="general-concepts">General concepts</h2>
 <p>Role path objects within a backup data set contain a boolean property called <code>isRebuildable</code>.<br />
@@ -2160,8 +2160,8 @@ If the object is a non-block object, <code>isRebuildable</code> means the object
 If the object is a block, <code>isRebuildable</code> determines it can be modified as mentioned before but also that its members can be added or removed (new instances of rebuildable objects can be created in a rebuildable parent block).<br />
 When a parent block object is not rebuildable but a member child is rebuildable the implication is that the child cannot change its role within that block when being rebuilt through a restore.<br />
 Members of a rebuildable block which are not rebuildable cannot be removed.</p>
-<p>The restore mechanism achieved by <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#setting-bulk-properties-for-a-role-path">Setting bulk properties for a role path</a> affects the device model by either rebuilding it or modifying it.</p>
-<p>Validating a restore operation before applying it is achieved by <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#validating-bulk-properties-for-a-role-path">Validating bulk properties for a role path</a>. Devices MUST perform the same checks and offer the same response as if the restore was being applied without actually performing changes to the device model objects.</p>
+<p>The restore mechanism achieved by <a href="../API%20requests/#setting-bulk-properties-for-a-role-path">Setting bulk properties for a role path</a> affects the device model by either rebuilding it or modifying it.</p>
+<p>Validating a restore operation before applying it is achieved by <a href="../API%20requests/#validating-bulk-properties-for-a-role-path">Validating bulk properties for a role path</a>. Devices MUST perform the same checks and offer the same response as if the restore was being applied without actually performing changes to the device model objects.</p>
 <p>A restore operation or validating a restore operation creates a <code>restore scope</code>.<br />
 The <code>restore scope</code> consists of the intersection of objects contained in the role path targeted and any nested role paths if the <code>recurse</code> flag is set to true, and the objects offered in the backup data set.<br />
 If an existing device model object isn't included in the restore data set it is excluded from the <code>restore scope</code>, but will remain in the device model without any changes.<br />
@@ -2205,7 +2205,7 @@ When performing a restore operation or validating a restore operation, devices M
 <li>devices MUST report the validation restore status of an object as <code>Ok</code> when a restore operation modifying/rebuilding an object results only in warning <a href="https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncpropertyrestorenotice">notices</a></li>
 </ul>
 <h2 id="performing-a-backup">Performing a backup</h2>
-<p>Creating a backup is performed by using the <code>bulkProperties</code> endpoint of a device alongside the <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#getting-all-the-properties-of-a-role-path">Get verb</a>.</p>
+<p>Creating a backup is performed by using the <code>bulkProperties</code> endpoint of a device alongside the <a href="../API%20requests/#getting-all-the-properties-of-a-role-path">Get verb</a>.</p>
 <p>Clients MUST issue requests using <code>root</code> as the <code>rolePath</code> and a <code>recurse</code> parameter with a value of <code>true</code>, in order to retrieve the whole device model (full backup). Devices MUST produce a response which contains a <code>validationFingerprint</code> and the <code>values</code> of all the role paths in the device model.</p>
 <table>
 <thead>
@@ -2219,13 +2219,13 @@ When performing a restore operation or validating a restore operation, devices M
 </tr>
 </tbody>
 </table>
-<p>An example response after performing a backup is provided as a <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/examples/bulkProperties-get-200.html">snippet</a>.</p>
+<p>An example response after performing a backup is provided as a <a href="../examples/bulkProperties-get-200.json">snippet</a>.</p>
 <p>Clients MAY retrieve partial backups by choosing other role paths. The scope of backups MAY further be restricted by using a query parameter of <code>recurse=false</code> which will only include the properties of the targeted role path.</p>
 <p>Devices are RECOMMENDED to populate <code>dependencyPaths</code> for objects which have dependencies on other role path objects when returning a backup data set (<a href="https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncobjectpropertiesholder">see NcObjectPropertiesHolder</a>).</p>
 <p>Devices are RECOMMENDED to populate <code>allowedMembersClasses</code> for rebuildable blocks when returning a backup data set (<a href="https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncobjectpropertiesholder">see NcObjectPropertiesHolder</a>). This allows potential clients to determine which class ids can be used when modifying the members of these particular rebuildable blocks.</p>
 <h2 id="performing-a-modify-restore">Performing a Modify restore</h2>
 <p>The following sections describe how a <code>Modify</code> restore can be performed using a backup data set as detailed in <a href="#performing-a-backup">performing a backup</a>.</p>
-<p>Clients are RECOMMENDED to <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#validating-bulk-properties-for-a-role-path">Validate the restore operation</a> before attempting to apply the changes.</p>
+<p>Clients are RECOMMENDED to <a href="../API%20requests/#validating-bulk-properties-for-a-role-path">Validate the restore operation</a> before attempting to apply the changes.</p>
 <p>Clients MUST issue requests using <code>root</code> as the <code>rolePath</code> when attempting to validate applying the full backup data set against the device model.</p>
 <p>Clients MUST include the following in the request body:</p>
 <ul>
@@ -2233,7 +2233,7 @@ When performing a restore operation or validating a restore operation, devices M
 <li>a boolean <code>recurse</code> argument (set to <code>true</code> for validating the entire device model)</li>
 <li>the <code>restoreMode</code> argument (set to <code>Modify</code> in order to only allow changes to writeable properties)</li>
 </ul>
-<p>A restore operation is performed through a <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#setting-bulk-properties-for-a-role-path">Set request</a> to restore a backup data set.</p>
+<p>A restore operation is performed through a <a href="../API%20requests/#setting-bulk-properties-for-a-role-path">Set request</a> to restore a backup data set.</p>
 <p>Clients MUST issue requests using <code>root</code> as the <code>rolePath</code> in order to restore the full backup data set to the device model.</p>
 <p>Clients MUST include the following in the request body:</p>
 <ul>
@@ -2241,9 +2241,9 @@ When performing a restore operation or validating a restore operation, devices M
 <li>a boolean <code>recurse</code> argument (set to <code>true</code> for targeting the entire device model)</li>
 <li>the <code>restoreMode</code> argument (set to <code>Modify</code> in order to only allow changes to writeable properties)</li>
 </ul>
-<p>An example request is provided as a <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/examples/bulkProperties-put-request.html">snippet</a>.</p>
+<p>An example request is provided as a <a href="../examples/bulkProperties-put-request.json">snippet</a>.</p>
 <p>Devices MUST make the necessary changes to all objects in the <code>restore scope</code> which have a validation restore status of <code>Ok</code>. If a device requires a system reboot in order to apply the restore, then it MUST perform this immediately after responding to the restore request.</p>
-<p>An example restore response is provided as a <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/examples/bulkProperties-put-200.html">snippet</a>.</p>
+<p>An example restore response is provided as a <a href="../examples/bulkProperties-put-200.json">snippet</a>.</p>
 <p>The diagram below captures how the <code>Modify</code> restore uses the backup data set to transition the device from its current device model to a changed state.</p>
 <table>
 <thead>
@@ -2266,7 +2266,7 @@ When performing a restore operation or validating a restore operation, devices M
 <h2 id="performing-a-rebuild-restore">Performing a Rebuild restore</h2>
 <p>Rebuild restores are the only way to make structural changes to a device model. Structural changes are only allowed for rebuildable blocks.</p>
 <p>The following sections describe how a <code>Rebuild</code> restore can be performed using a backup data set as detailed in <a href="#performing-a-backup">performing a backup</a>.</p>
-<p>Clients are RECOMMENDED to <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#validating-bulk-properties-for-a-role-path">Validate the restore operation</a> before attempting to apply the changes.</p>
+<p>Clients are RECOMMENDED to <a href="../API%20requests/#validating-bulk-properties-for-a-role-path">Validate the restore operation</a> before attempting to apply the changes.</p>
 <p>Clients MUST issue requests using <code>root</code> as the <code>rolePath</code> in order to validate applying the full backup data set against the device model.</p>
 <p>Clients MUST include the following in the request body:</p>
 <ul>
@@ -2274,7 +2274,7 @@ When performing a restore operation or validating a restore operation, devices M
 <li>a boolean <code>recurse</code> argument (set to <code>true</code> for validating the entire device model)</li>
 <li>the <code>restoreMode</code> argument (set to <code>Rebuild</code> in order to allow blocks to be repopulated with the same members as per the original device)</li>
 </ul>
-<p>A restore operation is performed through a <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/docs/API_requests.html#setting-bulk-properties-for-a-role-path">Set request</a> to restore a backup data set.</p>
+<p>A restore operation is performed through a <a href="../API%20requests/#setting-bulk-properties-for-a-role-path">Set request</a> to restore a backup data set.</p>
 <p>Clients MUST issue requests using <code>root</code> as the <code>rolePath</code> in order to restore the full backup data set to the device model.</p>
 <p>Clients MUST include the following in the request body:</p>
 <ul>
@@ -2282,9 +2282,9 @@ When performing a restore operation or validating a restore operation, devices M
 <li>a boolean <code>recurse</code> argument (set to <code>true</code> for targeting the entire device model)</li>
 <li>the <code>restoreMode</code> argument (set to <code>Rebuild</code> in order to allow blocks to be repopulated with the same members as per the original device)</li>
 </ul>
-<p>An example request is provided as a <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/examples/bulkProperties-put-rebuild-request.html">snippet</a>.</p>
+<p>An example request is provided as a <a href="../examples/bulkProperties-put-rebuild-request.json">snippet</a>.</p>
 <p>Devices MUST make the necessary changes to all objects in the <code>restore scope</code> which have a validation restore status of <code>Ok</code>. If a device requires a system reboot in order to apply the restore, then it MUST perform this immediately after responding to the restore request.</p>
-<p>An example restore response is provided as a <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/examples/bulkProperties-put-rebuild-200.html">snippet</a>.</p>
+<p>An example restore response is provided as a <a href="../examples/bulkProperties-put-rebuild-200.json">snippet</a>.</p>
 <p>The diagram below captures how the <code>Rebuild</code> restore uses the backup data set to transition the device from its current device model to a changed state. In this case the operation makes a structural change to the device model.</p>
 <table>
 <thead>

@@ -2335,12 +2335,12 @@
 
 
 <h1 id="api-requests">API requests</h1>
-<p>The endpoints are documented in the <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/ConfigurationAPI.html">Configuration API</a>.</p>
+<p>The endpoints are documented in the <a href="../APIs/ConfigurationAPI.raml">Configuration API</a>.</p>
 <h2 id="control-session">Control session</h2>
 <p>Concurrency control is left to specific device implementations, however devices MUST always return relevant error response messages and statuses when there are conflicts, errors or other noteworthy states.</p>
 <h2 id="url-and-usage">URL and usage</h2>
 <p>Clients MUST use the 'control' endpoint URL provided in the <a href="../IS-04%20interactions/">IS-04 device</a> as the base URL for all subsequent requests.</p>
-<p>As described in the Configuration API, the <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/ConfigurationAPI.html#rolepaths_get">rolePaths</a> endpoint MUST return all the device model's role paths. Each <code>rolePath</code> MUST be created by appending <a href="https://specs.amwa.tv/ms-05-02/latest/docs/NcObject.html">NcObject roles</a> starting with the <code>root block</code> and using <code>.</code> as the delimiter. Consequently the <code>.</code> character MUST NOT be used inside individual object roles.</p>
+<p>As described in the Configuration API, the <a href="../APIs/ConfigurationAPI.raml">rolePaths</a> endpoint MUST return all the device model's role paths. Each <code>rolePath</code> MUST be created by appending <a href="https://specs.amwa.tv/ms-05-02/latest/docs/NcObject.html">NcObject roles</a> starting with the <code>root block</code> and using <code>.</code> as the delimiter. Consequently the <code>.</code> character MUST NOT be used inside individual object roles.</p>
 <p>It is RECOMMENDED for device model objects roles to use <code>Unreserved Characters</code> as described in <a href="https://www.ietf.org/rfc/rfc3986.txt">RFC 3986 - 2.3. Unreserved Characters</a>. When <code>Reserved Characters</code> are used in an object role, they MUST be URL encoded when included in the <code>rolePaths</code> endpoint and subsequently in a URL.</p>
 <p>Device model object roles are case sensitive and thus any <code>rolePaths</code> and URLs which include them are also case sensitive as described in <a href="https://datatracker.ietf.org/doc/html/rfc7230#section-2.7.3">RFC 7230</a>.</p>
 <p>Property identifiers used as part of a URL MUST be represented as a string of the format <code>{propertyLevel}p{propertyIndex}</code> where:</p>
@@ -2398,28 +2398,28 @@
 <td>PUT</td>
 <td><a href="#changing-a-property">Modify a property</a></td>
 <td>baseUrl/rolePaths/{rolePath}/properties/{propertyId}/value</td>
-<td><a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/property-value-put-request.json">property-value-put-request</a></td>
+<td><a href="../schemas/property-value-put-request.json">property-value-put-request</a></td>
 <td><a href="https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresult">NcMethodResult</a></td>
 </tr>
 <tr>
 <td>PUT</td>
 <td><a href="#setting-bulk-properties-for-a-role-path">Setting bulk properties for a role path</a></td>
 <td>baseUrl/rolePaths/{rolePath}/bulkProperties</td>
-<td><a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/bulkProperties-put-request.json">bulkProperties-put-request</a></td>
+<td><a href="../schemas/bulkProperties-put-request.json">bulkProperties-put-request</a></td>
 <td><a href="https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncmethodresultobjectpropertiessetvalidation">NcMethodResultObjectPropertiesSetValidation</a></td>
 </tr>
 <tr>
 <td>PATCH</td>
 <td><a href="#invoking-a-method">Invoke a method</a></td>
 <td>baseUrl/rolePaths/{rolePath}/methods/{methodId}</td>
-<td><a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/method-patch-request.json">method-patch-request</a></td>
+<td><a href="../schemas/method-patch-request.json">method-patch-request</a></td>
 <td><a href="https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresult">NcMethodResult</a></td>
 </tr>
 <tr>
 <td>PATCH</td>
 <td><a href="#validating-bulk-properties-for-a-role-path">Validating bulk properties for a role path</a></td>
 <td>baseUrl/rolePaths/{rolePath}/bulkProperties</td>
-<td><a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/bulkProperties-patch-request.json">bulkProperties-patch-request</a></td>
+<td><a href="../schemas/bulkProperties-patch-request.json">bulkProperties-patch-request</a></td>
 <td><a href="https://specs.amwa.tv/nmos-control-feature-sets/branches/main/device-configuration/#ncmethodresultobjectpropertiessetvalidation">NcMethodResultObjectPropertiesSetValidation</a></td>
 </tr>
 </tbody>
@@ -2506,7 +2506,7 @@
 </table>
 <p>Clients MUST use the PUT verb when setting individual object properties.</p>
 <p>Clients MUST target a specific property of an object by locating the object using its role path and the property using its property identifier and building a URL as per the following format <code>baseUrl/rolePaths/{rolePath}/properties/{propertyId}/value</code>. Devices MUST return a response of type <a href="https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresult">NcMethodResult</a>. If the request encountered an error then devices MUST return a response of type <a href="https://specs.amwa.tv/ms-05-02/latest/docs/Framework.html#ncmethodresulterror">NcMethodResultError</a> or a derived datatype and include an error message.</p>
-<p>Clients MUST include an object which contains the new value of the property in the body of the request as per the <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/property-value-put-request.json">property-value-put-request</a> schema.</p>
+<p>Clients MUST include an object which contains the new value of the property in the body of the request as per the <a href="../schemas/property-value-put-request.json">property-value-put-request</a> schema.</p>
 <p>Note that this is equivalent to invoking the generic <a href="https://specs.amwa.tv/ms-05-02/latest/docs/NcObject.html#generic-getter-and-setter">Set method</a> on the specific object for the required property.</p>
 <h3 id="setting-bulk-properties-for-a-role-path">Setting bulk properties for a role path</h3>
 <table>
@@ -2523,7 +2523,7 @@
 </table>
 <p>Clients MUST use the PUT verb for setting a bulk properties data set.</p>
 <p>Clients MUST target a specific role path in the device model by locating the object using its role path and building a URL as per the following format <code>baseUrl/rolePaths/{rolePath}/bulkProperties</code>.</p>
-<p>Clients MUST include an object which contains an <code>arguments</code> object with <code>dataSet</code>, <code>recurse</code> and <code>restoreMode</code> sub elements in the body of the request as per the <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/bulkProperties-put-request.json">bulkProperties-put-request</a> schema.</p>
+<p>Clients MUST include an object which contains an <code>arguments</code> object with <code>dataSet</code>, <code>recurse</code> and <code>restoreMode</code> sub elements in the body of the request as per the <a href="../schemas/bulkProperties-put-request.json">bulkProperties-put-request</a> schema.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"dataSet"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -2554,7 +2554,7 @@
 </table>
 <p>Clients MUST use the PATCH verb when invoking object methods.</p>
 <p>Clients MUST target a specific method of an object by locating the object using its role path and the method using its method identifier and building a URL as per the following format <code>baseUrl/rolePaths/{rolePath}/methods/{methodId}</code>.</p>
-<p>Clients MUST include an object which contains an <code>arguments</code> object in the body of the request as per the <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/method-patch-request.json">method-patch-request</a> schema. For methods which do not have arguments defined clients MUST include an empty <code>arguments</code> object in the request body.</p>
+<p>Clients MUST include an object which contains an <code>arguments</code> object in the body of the request as per the <a href="../schemas/method-patch-request.json">method-patch-request</a> schema. For methods which do not have arguments defined clients MUST include an empty <code>arguments</code> object in the request body.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="err">...</span>
@@ -2578,7 +2578,7 @@
 </table>
 <p>Clients MUST use the PATCH verb for validating a bulk properties data set.</p>
 <p>Clients MUST target a specific role path in the device model by locating the object using its role path and building a URL as per the following format <code>baseUrl/rolePaths/{rolePath}/bulkProperties</code>.</p>
-<p>Clients MUST include an object which contains an <code>arguments</code> object with <code>dataSet</code>, <code>recurse</code> and <code>restoreMode</code> sub elements in the body of the request as per the <a href="https://specs.amwa.tv/is-14/branches/v1.0-dev/APIs/schemas/bulkProperties-patch-request.json">bulkProperties-patch-request</a> schema.</p>
+<p>Clients MUST include an object which contains an <code>arguments</code> object with <code>dataSet</code>, <code>recurse</code> and <code>restoreMode</code> sub elements in the body of the request as per the <a href="../schemas/bulkProperties-patch-request.json">bulkProperties-patch-request</a> schema.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"dataSet"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
